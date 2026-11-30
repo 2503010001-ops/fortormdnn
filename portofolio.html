@@ -1,0 +1,513 @@
+<title>Portofolio Randhan Hidayat</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: mode gelap tunggal. Hero dua kolom (judul serif besar + jendela kode Tailwind), pita kata berjalan, bento keahlian, kartu proyek bergambar, linimasa, lalu kartu kontak bercahaya. */
+  :root {
+    --bg: #0C0A09;
+    --surface: #141110;
+    --raised: #1B1714;
+    --line: #2A2420;
+    --fg: #F3EEE9;
+    --muted: #A39A92;
+    --accent: #FF6B1A;
+    --amber: #FFB066;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .gut {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  ::selection { background: var(--accent); color: #0C0A09; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+  }
+
+  /* Cahaya yang mengikuti kursor */
+  #glow {
+    position: fixed; top: 0; left: 0; z-index: 0;
+    width: 640px; height: 640px; border-radius: 9999px;
+    background: radial-gradient(circle, rgba(255,107,26,.13), transparent 62%);
+    pointer-events: none; opacity: 0; transition: opacity .6s;
+    will-change: transform;
+  }
+  #glow.on { opacity: 1; }
+
+  /* Kartu dengan sorotan mengikuti kursor */
+  .spot {
+    position: relative;
+    background:
+      radial-gradient(420px circle at var(--x, 50%) var(--y, -20%), rgba(255,107,26,.16), transparent 45%),
+      var(--surface);
+    border: 1px solid var(--line);
+    transition: border-color .3s, transform .3s;
+  }
+  .spot:hover { border-color: rgba(255,107,26,.55); }
+
+  /* Batang keahlian */
+  .bar {
+    height: 100%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, var(--accent), var(--amber));
+    box-shadow: 0 0 14px rgba(255,107,26,.55);
+  }
+
+  /* Teks berjalan */
+  .marquee { animation: marquee 38s linear infinite; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* Masuk dari bawah: hanya bergeser, teks selalu terlihat */
+  .rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) backwards; }
+  .d1 { animation-delay: .08s; } .d2 { animation-delay: .16s; } .d3 { animation-delay: .24s; } .d4 { animation-delay: .34s; }
+  @keyframes rise { from { transform: translateY(18px); } }
+  .float { animation: float 6s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-8px); } }
+  .pulse-dot { animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+
+  .grad-text {
+    background: linear-gradient(100deg, var(--accent), var(--amber));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .headline { text-wrap: balance; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee, .rise, .float, .pulse-dot { animation: none; }
+    * { transition: none !important; }
+  }
+</style>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          canvas: '#0C0A09', surface: '#141110', raised: '#1B1714', line: '#2A2420',
+          ink: '#F3EEE9', mute: '#A39A92', brand: '#FF6B1A', amber: '#FFB066'
+        },
+        fontFamily: {
+          display: ['"Instrument Serif"', 'Georgia', 'serif'],
+          sans: ['"Manrope"', 'system-ui', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+        }
+      }
+    }
+  };
+</script>
+
+<div id="glow" aria-hidden="true"></div>
+
+<div class="relative z-10 min-h-screen overflow-x-clip bg-transparent font-sans text-ink">
+
+  <!-- ===== NAV MENGAMBANG ===== -->
+  <div class="gut pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center" style="padding-top:calc(env(safe-area-inset-top, 0px) + 12px)">
+    <nav class="pointer-events-auto flex items-center gap-1 rounded-full border border-line bg-canvas/70 p-1.5 text-[13px] font-medium backdrop-blur-md sm:text-sm" aria-label="Navigasi utama">
+      <a href="#atas" class="grid h-9 w-9 place-items-center rounded-full bg-brand font-display text-lg leading-none text-canvas" aria-label="Ke atas">R</a>
+      <a href="#tentang" class="rounded-full px-3 py-2 text-mute hover:bg-white/5 hover:text-ink sm:px-4">Tentang</a>
+      <a href="#keahlian" class="rounded-full px-3 py-2 text-mute hover:bg-white/5 hover:text-ink sm:px-4">Keahlian</a>
+      <a href="#proyek" class="rounded-full px-3 py-2 text-mute hover:bg-white/5 hover:text-ink sm:px-4">Proyek</a>
+      <a href="#kontak" class="rounded-full px-3 py-2 text-mute hover:bg-white/5 hover:text-ink sm:px-4">Kontak</a>
+    </nav>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <header id="atas" class="gut relative pb-16 pt-32 md:pb-24 md:pt-40">
+    <div class="pointer-events-none absolute -right-40 -top-32 h-[34rem] w-[34rem] rounded-full bg-brand/20 blur-[130px]" aria-hidden="true"></div>
+
+    <div class="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-12">
+      <div class="min-w-0 lg:col-span-7">
+        <p class="rise d1 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/80 px-4 py-1.5 font-mono text-xs text-mute">
+          <span class="pulse-dot h-2 w-2 rounded-full bg-brand"></span>
+          Mahasiswa Informatika semester 3
+        </p>
+        <h1 class="headline rise d2 mt-7 font-display text-[clamp(3rem,8.4vw,6.6rem)] font-normal leading-[0.95] tracking-tight">
+          Merancang web yang <em class="grad-text pr-2">rapi</em> dan terasa hidup.
+        </h1>
+        <p class="rise d3 mt-7 max-w-xl text-lg text-mute">
+          Halo, saya <span class="font-semibold text-ink">Randhan Hidayat</span>, mahasiswa Informatika di Universitas Perjuangan Tasikmalaya. Saat ini saya
+          <span id="role" class="font-semibold text-amber">membuat website usaha</span>.
+        </p>
+        <div class="rise d4 mt-9 flex flex-wrap gap-3">
+          <a href="#proyek" class="rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-canvas shadow-[0_0_30px_rgba(255,107,26,.35)] hover:bg-amber">Lihat proyek</a>
+          <a href="#kontak" class="rounded-full border border-line px-7 py-3.5 text-sm font-semibold hover:border-brand hover:text-amber">Hubungi saya</a>
+        </div>
+      </div>
+
+      <!-- Jendela kode Tailwind -->
+      <div class="rise d4 relative min-w-0 lg:col-span-5">
+        <div class="float relative">
+          <div class="overflow-hidden rounded-2xl border border-line bg-surface/90 shadow-[0_30px_80px_-20px_rgba(255,107,26,.35)] backdrop-blur">
+            <div class="flex items-center gap-2 border-b border-line px-4 py-3">
+              <span class="h-2.5 w-2.5 rounded-full bg-[#FF5F57]"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-[#28C840]"></span>
+              <span class="ml-3 font-mono text-xs text-mute">tombol.html</span>
+            </div>
+            <pre class="overflow-x-auto p-5 font-mono text-[13px] leading-7 text-ink" aria-label="Contoh kode Tailwind"><code><span class="text-[#FF9D5C]">&lt;a</span> <span class="text-amber">href</span>=<span class="text-[#B7E3A0]">"#kontak"</span>
+   <span class="text-amber">class</span>=<span class="text-[#B7E3A0]">"rounded-full bg-orange-500
+          px-6 py-3 font-semibold
+          hover:bg-orange-400"</span><span class="text-[#FF9D5C]">&gt;</span>
+  Ayo kerja bareng
+<span class="text-[#FF9D5C]">&lt;/a&gt;</span></code></pre>
+            <div class="flex items-center justify-between gap-3 border-t border-line bg-canvas/60 px-5 py-4">
+              <span class="font-mono text-xs text-mute">hasilnya</span>
+              <span class="rounded-full bg-brand px-6 py-2.5 text-sm font-semibold text-canvas">Ayo kerja bareng</span>
+            </div>
+          </div>
+          <span class="absolute -top-4 right-4 rounded-full border border-line bg-raised px-3.5 py-1.5 font-mono text-xs text-amber shadow-lg">Tailwind CSS 3</span>
+          <span class="absolute -bottom-4 left-4 rounded-full border border-line bg-raised px-3.5 py-1.5 font-mono text-xs text-ink shadow-lg"><span class="text-brand">●</span> Responsive</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Angka -->
+    <dl class="relative mx-auto mt-20 grid max-w-6xl grid-cols-3 border-t border-line pt-8 md:mt-28">
+      <div>
+        <dd class="font-display text-5xl leading-none md:text-7xl"><span data-count="3">3</span></dd>
+        <dt class="mt-2 text-sm text-mute">Proyek selesai</dt>
+      </div>
+      <div>
+        <dd class="font-display text-5xl leading-none md:text-7xl"><span data-count="1">1</span></dd>
+        <dt class="mt-2 text-sm text-mute">Tahun belajar web</dt>
+      </div>
+      <div>
+        <dd class="font-display text-5xl leading-none md:text-7xl"><span data-count="3">3</span></dd>
+        <dt class="mt-2 text-sm text-mute">Semester kuliah</dt>
+      </div>
+    </dl>
+  </header>
+
+  <!-- Pita kata -->
+  <div class="overflow-hidden border-y border-line py-5" aria-hidden="true">
+    <div class="marquee flex w-max items-center font-display text-4xl italic text-white/25 md:text-6xl">
+      <p class="whitespace-nowrap pr-8">Tailwind CSS <span class="text-brand">✦</span> Responsive <span class="text-brand">✦</span> Aksesibel <span class="text-brand">✦</span> Antarmuka <span class="text-brand">✦</span> Detail kecil <span class="text-brand">✦</span> Tailwind CSS <span class="text-brand">✦</span> Responsive <span class="text-brand">✦</span> Aksesibel <span class="text-brand">✦</span> Antarmuka <span class="text-brand">✦</span> Detail kecil <span class="text-brand">✦</span></p>
+      <p class="whitespace-nowrap pr-8">Tailwind CSS <span class="text-brand">✦</span> Responsive <span class="text-brand">✦</span> Aksesibel <span class="text-brand">✦</span> Antarmuka <span class="text-brand">✦</span> Detail kecil <span class="text-brand">✦</span> Tailwind CSS <span class="text-brand">✦</span> Responsive <span class="text-brand">✦</span> Aksesibel <span class="text-brand">✦</span> Antarmuka <span class="text-brand">✦</span> Detail kecil <span class="text-brand">✦</span></p>
+    </div>
+  </div>
+
+  <main>
+    <!-- ===== TENTANG ===== -->
+    <section id="tentang" class="gut scroll-mt-20 py-24 md:py-32">
+      <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <p class="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-brand"><span class="h-px w-8 bg-brand"></span>Tentang</p>
+          <!-- ===== FOTO: ganti "foto.jpg" dengan nama file fotomu ===== -->
+          <figure class="relative mt-8 aspect-[4/5] w-full max-w-xs overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_20px_60px_-20px_rgba(255,107,26,.45)]">
+            <div class="absolute inset-0 grid place-items-center bg-gradient-to-br from-brand/30 to-surface font-display text-7xl text-amber" aria-hidden="true">RH</div>
+            <img data-foto src="foto.jpg" alt="Foto Randhan Hidayat" class="absolute inset-0 h-full w-full object-cover">
+          </figure>
+          <!-- ===== AKHIR FOTO ===== -->
+        </div>
+        <div class="min-w-0 lg:col-span-8">
+          <p class="headline font-display text-3xl leading-[1.15] md:text-5xl">
+            Saya mengubah sketsa kasar menjadi halaman yang <em class="text-amber">benar-benar dipakai</em> orang.
+          </p>
+          <div class="mt-10 grid gap-8 text-mute md:grid-cols-2">
+            <p>Saya mahasiswa semester tiga Informatika di Universitas Perjuangan Tasikmalaya. Saya belajar membuat web sekitar satu tahun, dan sudah membuat website untuk usaha saya sendiri, Hidayah Audio.</p>
+            <p>Di tugas ini saya memakai Tailwind CSS supaya tata letak, warna, dan jarak bisa dikerjakan langsung di HTML, tanpa bolak-balik membuka berkas stylesheet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== KEAHLIAN (BENTO) ===== -->
+    <section id="keahlian" class="gut scroll-mt-20 pb-24 md:pb-32">
+      <div class="mx-auto max-w-6xl">
+        <p class="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-brand"><span class="h-px w-8 bg-brand"></span>Keahlian</p>
+        <h2 class="headline mt-5 font-display text-4xl leading-none md:text-6xl">Alat yang saya <em class="text-amber">kuasai</em></h2>
+
+        <div class="mt-12 grid gap-4 md:grid-cols-6">
+          <article class="spot rounded-3xl p-7 md:col-span-4 md:p-9">
+            <h3 class="font-display text-3xl md:text-4xl">Fondasi web</h3>
+            <p class="mt-2 max-w-md text-mute">Struktur yang bersih dan gaya yang konsisten dari ponsel sampai layar lebar.</p>
+            <div class="mt-8 grid gap-6 sm:grid-cols-2">
+              <div>
+                <div class="flex items-baseline justify-between"><span class="font-semibold">HTML</span><span class="font-mono text-sm text-mute">9/10</span></div>
+                <div class="mt-3 h-1.5 rounded-full bg-white/10"><div class="bar" style="width:90%"></div></div>
+              </div>
+              <div>
+                <div class="flex items-baseline justify-between"><span class="font-semibold">CSS</span><span class="font-mono text-sm text-mute">8/10</span></div>
+                <div class="mt-3 h-1.5 rounded-full bg-white/10"><div class="bar" style="width:80%"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="spot flex flex-col justify-between rounded-3xl p-7 md:col-span-2 md:p-9">
+            <div>
+              <h3 class="font-display text-3xl">Tailwind CSS</h3>
+              <p class="mt-2 text-sm text-mute">Dipakai di seluruh halaman ini.</p>
+            </div>
+            <div class="mt-8">
+              <p class="font-display text-6xl leading-none text-amber">8<span class="text-2xl text-mute">/10</span></p>
+              <div class="mt-4 h-1.5 rounded-full bg-white/10"><div class="bar" style="width:80%"></div></div>
+            </div>
+          </article>
+
+          <article class="spot rounded-3xl p-7 md:col-span-2">
+            <h3 class="font-display text-2xl">Figma</h3>
+            <p class="mt-1 text-sm text-mute">Wireframe dan prototipe</p>
+            <p class="mt-6 font-mono text-sm text-mute">7/10</p>
+            <div class="mt-2 h-1.5 rounded-full bg-white/10"><div class="bar" style="width:70%"></div></div>
+          </article>
+          <article class="spot rounded-3xl p-7 md:col-span-2">
+            <h3 class="font-display text-2xl">JavaScript</h3>
+            <p class="mt-1 text-sm text-mute">Interaksi dan DOM</p>
+            <p class="mt-6 font-mono text-sm text-mute">6/10</p>
+            <div class="mt-2 h-1.5 rounded-full bg-white/10"><div class="bar" style="width:60%"></div></div>
+          </article>
+          <article class="spot rounded-3xl p-7 md:col-span-2">
+            <h3 class="font-display text-2xl">Git dan GitHub</h3>
+            <p class="mt-1 text-sm text-mute">Versi dan kolaborasi</p>
+            <p class="mt-6 font-mono text-sm text-mute">6/10</p>
+            <div class="mt-2 h-1.5 rounded-full bg-white/10"><div class="bar" style="width:60%"></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROYEK ===== -->
+    <section id="proyek" class="gut scroll-mt-20 pb-24 md:pb-32">
+      <div class="mx-auto max-w-6xl">
+        <p class="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-brand"><span class="h-px w-8 bg-brand"></span>Proyek</p>
+        <h2 class="headline mt-5 font-display text-4xl leading-none md:text-6xl">Hasil kerja <em class="text-amber">terpilih</em></h2>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-2">
+
+          <!-- Proyek 1: Hidayah Audio (unggulan) -->
+          <article class="spot group overflow-hidden rounded-3xl p-4 md:col-span-2 md:grid md:grid-cols-2 md:items-center md:gap-6">
+            <div class="relative aspect-[16/10] overflow-hidden rounded-2xl bg-gradient-to-br from-[#3A1A08] to-[#150C07]">
+              <div class="flex gap-1.5 p-3"><i class="h-2 w-2 rounded-full bg-white/20"></i><i class="h-2 w-2 rounded-full bg-white/20"></i><i class="h-2 w-2 rounded-full bg-white/20"></i></div>
+              <div class="absolute left-6 top-12 w-1/2 space-y-2.5">
+                <div class="h-5 w-4/5 rounded bg-ink/90"></div>
+                <div class="h-5 w-3/5 rounded bg-ink/90"></div>
+                <div class="h-2 w-full rounded bg-white/20"></div>
+                <div class="h-2 w-5/6 rounded bg-white/20"></div>
+                <div class="mt-3 h-7 w-24 rounded-full bg-brand"></div>
+              </div>
+              <div class="absolute bottom-6 left-6 flex h-12 items-end gap-1.5">
+                <i class="h-4 w-1.5 rounded-full bg-brand"></i><i class="h-8 w-1.5 rounded-full bg-brand"></i><i class="h-12 w-1.5 rounded-full bg-amber"></i><i class="h-6 w-1.5 rounded-full bg-brand"></i><i class="h-10 w-1.5 rounded-full bg-brand"></i><i class="h-5 w-1.5 rounded-full bg-amber"></i>
+              </div>
+              <div class="absolute -bottom-12 -right-10 grid h-56 w-56 place-items-center rounded-full bg-gradient-to-br from-brand to-amber transition-transform duration-500 group-hover:scale-110">
+                <div class="grid h-36 w-36 place-items-center rounded-full bg-canvas/80"><div class="h-16 w-16 rounded-full bg-brand"></div></div>
+              </div>
+            </div>
+            <div class="px-3 pb-3 pt-6 md:px-6 md:py-6">
+              <p class="font-mono text-xs uppercase tracking-widest text-brand">Usaha sendiri</p>
+              <h3 class="mt-3 font-display text-4xl md:text-5xl">Hidayah Audio</h3>
+              <p class="mt-3 max-w-md text-mute">Website untuk usaha milik saya sendiri. Tampilannya dibuat rapi dan mudah dibuka dari ponsel maupun komputer.</p>
+              <ul class="mt-6 flex flex-wrap gap-2 font-mono text-xs"><li class="rounded-full border border-line px-3 py-1">Website usaha</li><li class="rounded-full border border-line px-3 py-1">Responsive</li></ul>
+            </div>
+          </article>
+
+          <!-- Proyek 2: Kasir Pintar -->
+          <article class="spot group overflow-hidden rounded-3xl p-4">
+            <div class="relative aspect-[16/10] overflow-hidden rounded-2xl bg-gradient-to-br from-[#2B1709] to-[#130D09]">
+              <div class="flex gap-1.5 p-3"><i class="h-2 w-2 rounded-full bg-white/20"></i><i class="h-2 w-2 rounded-full bg-white/20"></i><i class="h-2 w-2 rounded-full bg-white/20"></i></div>
+              <div class="absolute left-6 top-11 w-[44%]">
+                <div class="rounded-lg bg-black/40 p-3 text-right font-mono text-lg text-amber">Rp 86.500</div>
+                <div class="mt-3 grid grid-cols-4 gap-1.5">
+                  <i class="h-6 rounded bg-white/10"></i><i class="h-6 rounded bg-white/10"></i><i class="h-6 rounded bg-white/10"></i><i class="h-6 rounded bg-brand"></i>
+                  <i class="h-6 rounded bg-white/10"></i><i class="h-6 rounded bg-white/10"></i><i class="h-6 rounded bg-white/10"></i><i class="h-6 rounded bg-brand"></i>
+                </div>
+              </div>
+              <div class="absolute right-6 top-11 w-[38%] space-y-2.5 font-mono text-[11px] text-mute">
+                <div class="flex justify-between rounded bg-white/5 px-2.5 py-2"><span>Item A</span><span class="text-ink">28.800</span></div>
+                <div class="flex justify-between rounded bg-white/5 px-2.5 py-2"><span>Item B</span><span class="text-ink">31.200</span></div>
+                <div class="flex justify-between rounded bg-brand/20 px-2.5 py-2 transition-transform duration-300 group-hover:-translate-x-1"><span>Item C</span><span class="text-amber">26.500</span></div>
+              </div>
+            </div>
+            <div class="px-3 pb-3 pt-6">
+              <p class="font-mono text-xs uppercase tracking-widest text-brand">Aplikasi</p>
+              <h3 class="mt-3 font-display text-3xl">Kasir Pintar</h3>
+              <p class="mt-2 text-mute">Aplikasi kasir untuk mencatat transaksi dan menghitung total belanja dengan cepat.</p>
+              <ul class="mt-5 flex flex-wrap gap-2 font-mono text-xs"><li class="rounded-full border border-line px-3 py-1">Aplikasi kasir</li></ul>
+            </div>
+          </article>
+
+          <!-- Proyek 3: Portofolio -->
+          <article class="spot group overflow-hidden rounded-3xl p-4">
+            <div class="relative aspect-[16/10] overflow-hidden rounded-2xl bg-gradient-to-br from-[#1F1712] to-[#100C0A]">
+              <div class="flex gap-1.5 p-3"><i class="h-2 w-2 rounded-full bg-white/20"></i><i class="h-2 w-2 rounded-full bg-white/20"></i><i class="h-2 w-2 rounded-full bg-white/20"></i></div>
+              <div class="absolute inset-x-6 top-11 grid grid-cols-5 gap-2">
+                <i class="h-3 rounded bg-white/15"></i><i class="h-3 rounded bg-white/15"></i><i class="h-3 rounded bg-white/15"></i><i class="h-3 rounded bg-white/15"></i><i class="h-3 rounded bg-white/15"></i>
+                <i class="col-span-2 h-10 rounded bg-brand"></i><i class="h-10 rounded bg-white/5"></i><i class="h-10 rounded bg-amber/80"></i><i class="h-10 rounded bg-white/5"></i>
+                <i class="h-10 rounded bg-white/5"></i><i class="col-span-2 h-10 rounded bg-brand/60"></i><i class="h-10 rounded bg-white/5"></i><i class="h-10 rounded bg-white/5"></i>
+                <i class="h-10 rounded bg-amber/60"></i><i class="h-10 rounded bg-white/5"></i><i class="h-10 rounded bg-white/5"></i><i class="col-span-2 h-10 rounded bg-brand transition-all duration-300 group-hover:bg-amber"></i>
+              </div>
+            </div>
+            <div class="px-3 pb-3 pt-6">
+              <p class="font-mono text-xs uppercase tracking-widest text-brand">Tugas kuliah</p>
+              <h3 class="mt-3 font-display text-3xl">Portofolio Pribadi</h3>
+              <p class="mt-2 text-mute">Halaman yang sedang kamu lihat ini, dibuat dengan Tailwind CSS sebagai tugas kuliah.</p>
+              <ul class="mt-5 flex flex-wrap gap-2 font-mono text-xs"><li class="rounded-full border border-line px-3 py-1">Tailwind CSS</li><li class="rounded-full border border-line px-3 py-1">Responsive</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PERJALANAN ===== -->
+    <section class="gut pb-24 md:pb-32" aria-label="Pendidikan dan pengalaman">
+      <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <p class="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-brand"><span class="h-px w-8 bg-brand"></span>Perjalanan</p>
+          <h2 class="headline mt-5 font-display text-4xl leading-none md:text-5xl">Dari SMA ke <em class="text-amber">kampus</em></h2>
+        </div>
+        <ol class="relative min-w-0 space-y-10 border-l border-line pl-8 lg:col-span-8">
+          <li class="relative">
+            <span class="absolute -left-[37px] top-2 h-3 w-3 rounded-full bg-brand shadow-[0_0_14px_rgba(255,107,26,.9)]"></span>
+            <p class="font-mono text-xs text-amber">2025 sampai sekarang · Pendidikan</p>
+            <h3 class="mt-1 font-display text-2xl md:text-3xl">S1 Informatika, semester 3</h3>
+            <p class="mt-1 text-mute">Universitas Perjuangan Tasikmalaya. Mahasiswa aktif.</p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[37px] top-2 h-3 w-3 rounded-full border-2 border-brand bg-canvas"></span>
+            <p class="font-mono text-xs text-amber">2022 sampai 2025 · Pendidikan</p>
+            <h3 class="mt-1 font-display text-2xl md:text-3xl">SMA 9 Tasikmalaya</h3>
+            <p class="mt-1 text-mute">Jurusan IPA.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== KONTAK ===== -->
+    <section id="kontak" class="gut scroll-mt-20 pb-24 md:pb-32">
+      <div class="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-brand/40 bg-surface p-8 md:p-16">
+        <div class="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-brand/30 blur-[110px]" aria-hidden="true"></div>
+        <div class="relative">
+          <p class="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-brand"><span class="h-px w-8 bg-brand"></span>Kontak</p>
+          <h2 class="headline mt-6 font-display text-5xl leading-[0.95] md:text-8xl">Punya ide? <em class="grad-text pr-2">Mari</em> wujudkan.</h2>
+
+          <div class="mt-12 grid gap-10 md:grid-cols-2">
+            <div class="min-w-0">
+              <p class="font-mono text-xs uppercase tracking-widest text-mute">Email</p>
+              <p id="email" class="mt-2 break-all font-display text-3xl md:text-4xl">2503010001@unper.ac.id</p>
+              <div class="mt-5 flex flex-wrap items-center gap-4">
+                <button id="copy-email" type="button" class="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-canvas shadow-[0_0_30px_rgba(255,107,26,.35)] hover:bg-amber">Salin email</button>
+                <span id="copy-status" class="font-mono text-sm text-amber" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+            <ul class="min-w-0 divide-y divide-line border-y border-line text-sm">
+              <li class="flex flex-wrap justify-between gap-x-4 gap-y-1 py-4"><span class="font-mono text-xs uppercase tracking-widest text-mute">GitHub</span><a href="https://github.com/2503010001-ops" class="hover:text-amber hover:underline underline-offset-4" target="_blank" rel="noopener">github.com/2503010001-ops</a></li>
+              <li class="flex flex-wrap justify-between gap-x-4 gap-y-1 py-4"><span class="font-mono text-xs uppercase tracking-widest text-mute">WhatsApp</span><a href="https://wa.me/6283170387460" class="hover:text-amber hover:underline underline-offset-4" target="_blank" rel="noopener">0831 7038 7460</a></li>
+              <li class="flex flex-wrap justify-between gap-x-4 gap-y-1 py-4"><span class="font-mono text-xs uppercase tracking-widest text-mute">Instagram</span><a href="https://instagram.com/rmdhnn" class="hover:text-amber hover:underline underline-offset-4" target="_blank" rel="noopener">@rmdhnn</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gut border-t border-line py-8" style="padding-bottom:calc(2rem + env(safe-area-inset-bottom, 0px))">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 font-mono text-xs text-mute">
+      <p>© 2026 Randhan Hidayat</p>
+      <p>Dibuat dengan <span class="text-amber">Tailwind CSS</span> · Tugas 1</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Cahaya mengikuti kursor */
+    var g = document.getElementById('glow');
+    var raf = 0, mx = 0, my = 0;
+    addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      mx = e.clientX; my = e.clientY;
+      g.classList.add('on');
+      if (!raf) raf = requestAnimationFrame(function () {
+        g.style.transform = 'translate(' + (mx - 320) + 'px,' + (my - 320) + 'px)';
+        raf = 0;
+      });
+    });
+
+    /* Sorotan pada kartu */
+    document.querySelectorAll('.spot').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--x', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--y', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    /* Pergantian peran */
+    var roles = ['membuat website usaha', 'belajar Tailwind CSS', 'mengerjakan proyek sendiri'];
+    var roleEl = document.getElementById('role');
+    if (roleEl && !reduce) {
+      var i = 0;
+      roleEl.style.transition = 'opacity .35s';
+      setInterval(function () {
+        roleEl.style.opacity = '0';
+        setTimeout(function () {
+          i = (i + 1) % roles.length;
+          roleEl.textContent = roles[i];
+          roleEl.style.opacity = '1';
+        }, 350);
+      }, 2800);
+    }
+
+    /* Hitung naik untuk angka */
+    var nums = document.querySelectorAll('[data-count]');
+    if ('IntersectionObserver' in window && !reduce) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          io.unobserve(en.target);
+          var el = en.target, end = +el.getAttribute('data-count'), t0 = null;
+          function step(t) {
+            if (t0 === null) t0 = t;
+            var p = Math.min((t - t0) / 1100, 1);
+            el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }, { threshold: 0.6 });
+      nums.forEach(function (n) { io.observe(n); });
+    }
+
+    /* Foto: kalau berkas tidak ditemukan, tampilkan inisial */
+    document.querySelectorAll('img[data-foto]').forEach(function (im) {
+      function hide() { im.style.display = 'none'; }
+      if (im.complete && im.naturalWidth === 0) hide();
+      im.addEventListener('error', hide);
+    });
+
+    /* Salin email */
+    var btn = document.getElementById('copy-email');
+    var em = document.getElementById('email');
+    var st = document.getElementById('copy-status');
+    if (btn) btn.addEventListener('click', function () {
+      var text = em.textContent.trim();
+      function fallback() {
+        try {
+          var r = document.createRange();
+          r.selectNodeContents(em);
+          var s = window.getSelection();
+          s.removeAllRanges();
+          s.addRange(r);
+        } catch (e) {}
+        st.textContent = 'Email terpilih, tekan Ctrl+C untuk menyalin';
+      }
+      try {
+        navigator.clipboard.writeText(text).then(function () {
+          st.textContent = 'Email tersalin';
+        }, fallback);
+      } catch (e) { fallback(); }
+    });
+  })();
+</script>
